@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+import FeatureCard from '@/components/FeatureCard.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import AskAnything from '@/components/AskAnything.astro';
+---
+
+<BaseLayout title="Home" description="Sithumli Nanayakkara's blog about web development, identity management, and open source">
+  <Header currentPath="/" />
+
+    <main class="flex-1">
+      <Hero
+        title="Welcome to my"
+        highlightedText="Blog"
+        description="Hi, I'm Sithumli Nanayakkara. I write about web development, identity management with WSO2, and building things that live on the internet."
+      />
+
+      <!-- Ask Anything Section -->
+      <section class="-mt-8 md:-mt-12 pb-8 md:pb-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <AskAnything />
+        </div>
+      </section>
+
+      <section class="pb-16 md:pb-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader title="Explore" class="ml-8" />
+
+          <div class="flex flex-wrap justify-center gap-6">
+            <FeatureCard
+              title="Blog Posts"
+              description="Read my thoughts on tech, projects, and more"
+              icon="getting-started"
+              href="/blog"
+            />
+            <FeatureCard
+              title="About Me"
+              description="Learn more about who I am and what I do"
+              icon="core-concept"
+              href="/about"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+</BaseLayout>

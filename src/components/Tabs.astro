@@ -1,0 +1,151 @@
+---
+import type { TabsProps } from '@/types';
+import { hashString } from '@/utils';
+import { DEFAULTS } from '@/types/constants';
+import { getTabIcon } from '@/types/icons';
+
+const { labels, defaultIndex = DEFAULTS.TABS.defaultIndex, id } = Astro.props as TabsProps;
+
+const tabsId = id || `tabs-${hashString(labels.join('-'))}`;
+---
+
+<div class="my-6" data-tabs={tabsId} data-default-index={defaultIndex}>
+  <div class="flex items-end gap-1" role="tablist">
+    {labels.map((label, index) => {
+      const icon = getTabIcon(label);
+      return (
+        <button
+          type="button"
+          role="tab"
+          tabindex={index === defaultIndex ? 0 : -1}
+          class:list={[
+            'tab-button relative flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors',
+            'rounded-t-lg',
+            'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset',
+            index === defaultIndex
+              ? 'text-primary-600 dark:text-white bg-gray-100 dark:bg-gray-800'
+              : 'text-gray-700 dark:text-gray-400 bg-transparent hover:text-primary-700 dark:hover:text-gray-200',
+          ]}
+          data-tab-index={index}
+          aria-selected={index === defaultIndex}
+          id={`${tabsId}-tab-${index}`}
+          aria-controls={`${tabsId}-panel-${index}`}
+        >
+          {icon && (
+            <iconify-icon icon={icon} width="16" height="16" class="shrink-0"></iconify-icon>
+          )}
+          <span>{label}</span>
+        </button>
+      );
+    })}
+  </div>
+  <div class:list={[
+      'tab-panels p-4 rounded-tr-lg rounded-br-lg rounded-bl-lg bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 [&_p]:!text-gray-800 dark:[&_p]:!text-gray-100 [&_li]:!text-gray-800 dark:[&_li]:!text-gray-100',
+      defaultIndex !== 0 && 'rounded-tl-lg'
+    ]}>
+    <slot />
+  </div>
+</div>
+
+<script>
+  (function() {
+    if ((window as any).__tabsInitialized) return;
+    (window as any).__tabsInitialized = true;
+
+    const TAB_ACTIVE_CLASSES = ['text-primary-600', 'dark:text-white', 'bg-gray-100', 'dark:bg-gray-800'];
+    const TAB_INACTIVE_CLASSES = ['text-gray-700', 'dark:text-gray-400', 'bg-transparent'];
+
+    function activateTab(container: Element, index: number) {
+      const tabs = Array.from(container.querySelectorAll('.tab-button')) as HTMLElement[];
+      const panelsContainer = container.querySelector('.tab-panels');
+      if (!panelsContainer || !tabs.length) return;
+
+      const panels = Array.from(panelsContainer.children) as HTMLElement[];
+
+      tabs.forEach((t, i) => {
+        if (i === index) {
+          t.classList.add(...TAB_ACTIVE_CLASSES);
+          t.classList.remove(...TAB_INACTIVE_CLASSES);
+          t.setAttribute('aria-selected', 'true');
+          t.setAttribute('tabindex', '0');
+          t.focus();
+        } else {
+          t.classList.remove(...TAB_ACTIVE_CLASSES);
+          t.classList.add(...TAB_INACTIVE_CLASSES);
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+        }
+      });
+
+      panels.forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== index);
+      });
+
+      if (index === 0) {
+        panelsContainer.classList.remove('rounded-tl-lg');
+      } else {
+        panelsContainer.classList.add('rounded-tl-lg');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const tab = (e.target as HTMLElement).closest('.tab-button');
+      if (!tab) return;
+
+      const container = tab.closest('[data-tabs]');
+      if (!container) return;
+
+      const index = parseInt(tab.getAttribute('data-tab-index') || '0', 10);
+      activateTab(container, index);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tab = (e.target as HTMLElement).closest('.tab-button');
+      if (!tab) return;
+
+      const container = tab.closest('[data-tabs]');
+      if (!container) return;
+
+      const tabs = Array.from(container.querySelectorAll('.tab-button')) as HTMLElement[];
+      const currentIndex = parseInt(tab.getAttribute('data-tab-index') || '0', 10);
+      let newIndex = currentIndex;
+
+      switch (e.key) {
+        case 'ArrowLeft':
+          newIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
+          e.preventDefault();
+          break;
+        case 'ArrowRight':
+          newIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
+          e.preventDefault();
+          break;
+        case 'Home':
+          newIndex = 0;
+          e.preventDefault();
+          break;
+        case 'End':
+          newIndex = tabs.length - 1;
+          e.preventDefault();
+          break;
+        default:
+          return;
+      }
+
+      activateTab(container, newIndex);
+    });
+
+    function initTabPanels() {
+      document.querySelectorAll('[data-tabs]').forEach((container) => {
+        const panelsContainer = container.querySelector('.tab-panels');
+        if (!panelsContainer) return;
+        const defaultIndex = parseInt(container.getAttribute('data-default-index') || '0', 10);
+        Array.from(panelsContainer.children).forEach((panel, index) => {
+          (panel as HTMLElement).classList.toggle('hidden', index !== defaultIndex);
+        });
+      });
+    }
+
+    initTabPanels();
+    document.addEventListener('astro:page-load', initTabPanels);
+  })();
+</script>

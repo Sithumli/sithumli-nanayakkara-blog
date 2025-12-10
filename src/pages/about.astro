@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import FlipCard from '@/components/FlipCard.astro';
+import Button from '@/components/Button.astro';
+---
+
+<BaseLayout title="About" description="Learn more about Sithumli Nanayakkara - Software Engineer">
+  <Header currentPath="/about" />
+
+  <main class="flex-1">
+    <Hero
+      title="About"
+      highlightedText="Me"
+      description="Software engineer passionate about web development, identity management, and open source."
+    />
+
+    <section class="pb-16 md:pb-24">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+          <SectionHeader title="Who I Am" class="ml-8" />
+
+          <div class="prose prose-gray max-w-none text-gray-600 dark:text-gray-400">
+            <p class="text-lg leading-relaxed mb-6">
+              Hey! I'm <strong>Sithumli Nanayakkara</strong>, a software engineer based in Sri Lanka.
+              I work on web applications and identity management solutions, with a particular focus on
+              making complex systems more accessible and user-friendly.
+            </p>
+
+            <p class="text-lg leading-relaxed mb-6">
+              When I'm not coding, I enjoy exploring new technologies, contributing to open source
+              projects, and sharing what I learn through this blog.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16 md:pb-24">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+          <SectionHeader title="What I Work With" class="ml-8" />
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <FlipCard
+              title="Frontend"
+              description="React, TypeScript, and the modern JavaScript ecosystem."
+              icon="mdi:react"
+            />
+
+            <FlipCard
+              title="Identity & Access"
+              description="WSO2 Identity Server, OAuth 2.0, OpenID Connect, and authentication flows."
+              icon="mdi:shield-key"
+            />
+
+            <FlipCard
+              title="Open Source"
+              description="Contributing to projects like DocuBase and WSO2 Identity Apps."
+              icon="mdi:github"
+            />
+
+            <FlipCard
+              title="Documentation"
+              description="Building tools and templates that make technical writing easier."
+              icon="mdi:file-document-edit"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16 md:pb-24">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+          <SectionHeader title="Connect" class="ml-8" />
+
+          <div class="text-center">
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
+              Want to chat about code, collaborate on something cool, or just say hi?
+            </p>
+            <Button href="https://github.com/Sithumli" variant="glass" icon="mdi:github">
+              Find me on GitHub
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
