@@ -5,14 +5,11 @@ import { fileURLToPath } from 'node:url';
 
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
-import vercel from '@astrojs/vercel';
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   site: 'https://sithumli-nanayakkara-blog.vercel.app',
-  output: 'server',
-  adapter: vercel(),
+  output: 'static',
   vite: {
     plugins: [tailwindcss()],
     resolve: {
