@@ -5,8 +5,8 @@ node_modules/
 dist/
 .astro/
 
-# Lock files (using bun)
-bun.lock
+# Lock files
+# bun.lock is committed for Vercel
 
 # Environment
 .env
