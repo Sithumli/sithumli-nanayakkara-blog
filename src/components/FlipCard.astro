@@ -33,6 +33,7 @@ const { title, description, icon } = Astro.props as Props;
     height: 180px;
     perspective: 1000px;
     position: relative;
+    isolation: isolate;
   }
 
   .flip-card-inner {
@@ -41,6 +42,8 @@ const { title, description, icon } = Astro.props as Props;
     height: 100%;
     transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
   }
 
   .flip-card:hover .flip-card-inner {
@@ -64,6 +67,8 @@ const { title, description, icon } = Astro.props as Props;
     );
     animation: rotate-border 6s linear infinite;
     z-index: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
 
   .neon-border::before {
@@ -73,16 +78,16 @@ const { title, description, icon } = Astro.props as Props;
     border-radius: 1rem;
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.98) 0%,
-      rgba(245, 245, 245, 0.95) 100%
+      rgb(255, 255, 255) 0%,
+      rgb(245, 245, 245) 100%
     );
   }
 
   :global(html.dark) .neon-border::before {
     background: linear-gradient(
       135deg,
-      rgba(17, 24, 39, 0.98) 0%,
-      rgba(31, 41, 55, 0.95) 100%
+      rgb(17, 24, 39) 0%,
+      rgb(31, 41, 55) 100%
     );
   }
 
@@ -116,16 +121,20 @@ const { title, description, icon } = Astro.props as Props;
     text-align: center;
     color: #111;
 
-    /* Glossy effect */
+    /* Glossy effect - fully opaque to prevent transparency during flip */
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(240, 240, 240, 0.9) 50%,
-      rgba(255, 255, 255, 0.95) 100%
+      rgb(255, 255, 255) 0%,
+      rgb(240, 240, 240) 50%,
+      rgb(255, 255, 255) 100%
     );
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.8),
       inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .flip-card-front {
+    transform: rotateY(0deg) translateZ(1px);
   }
 
   :global(html.dark) .flip-card-front,
@@ -133,9 +142,9 @@ const { title, description, icon } = Astro.props as Props;
     color: #f3f4f6;
     background: linear-gradient(
       135deg,
-      rgba(17, 24, 39, 0.95) 0%,
-      rgba(31, 41, 55, 0.9) 50%,
-      rgba(17, 24, 39, 0.95) 100%
+      rgb(17, 24, 39) 0%,
+      rgb(31, 41, 55) 50%,
+      rgb(17, 24, 39) 100%
     );
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.1),
@@ -169,21 +178,21 @@ const { title, description, icon } = Astro.props as Props;
   }
 
   .flip-card-back {
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) translateZ(1px);
     background: linear-gradient(
       135deg,
-      rgba(245, 245, 245, 0.98) 0%,
-      rgba(255, 255, 255, 0.95) 50%,
-      rgba(245, 245, 245, 0.98) 100%
+      rgb(245, 245, 245) 0%,
+      rgb(255, 255, 255) 50%,
+      rgb(245, 245, 245) 100%
     );
   }
 
   :global(html.dark) .flip-card-back {
     background: linear-gradient(
       135deg,
-      rgba(31, 41, 55, 0.98) 0%,
-      rgba(17, 24, 39, 0.95) 50%,
-      rgba(31, 41, 55, 0.98) 100%
+      rgb(31, 41, 55) 0%,
+      rgb(17, 24, 39) 50%,
+      rgb(31, 41, 55) 100%
     );
   }
 
