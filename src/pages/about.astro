@@ -6,6 +6,107 @@ import Hero from '@/components/Hero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import FlipCard from '@/components/FlipCard.astro';
 import Button from '@/components/Button.astro';
+
+const projects = [
+  {
+    name: 'Beacon - A2A Agent Discovery Platform',
+    period: 'Apr 2026 - Present',
+    tech: 'Go, REST API, SQLite, Docker',
+    highlights: [
+      'Built a production-ready Agent-to-Agent (A2A) discovery platform in Go with a multi-service architecture: Registry, Message Broker, and Web Dashboard communicating over REST APIs.',
+      'Implemented automated health monitoring with heartbeat TTL to detect and evict stale agents, applying liveness probing patterns used in Kubernetes and cloud-native SRE tooling.',
+      'Designed a pluggable storage layer supporting both SQLite persistence and in-memory backends, with runtime switching via CLI flags for dev, staging, and prod deployments.',
+      'Shipped a Go SDK for agent development, a CLI management tool, and a real-time dashboard with a project layout suitable for containerized deployment and CI/CD integration.',
+    ],
+    links: ['GitHub'],
+  },
+  {
+    name: 'DocuBase - Framework-Agnostic Documentation Platform',
+    period: '2026 - Present',
+    tech: 'Astro, TypeScript, Upstash Vector, Gemini API, Vercel, npm',
+    highlights: [
+      'Designed and built a content-first documentation platform leveraging Astro island architecture, allowing components from any framework to be embedded alongside MDX content.',
+      'Shipped create-docubase, a CLI scaffolding tool on npm that bootstraps a fully configured DocuBase project.',
+      'Built a RAG pipeline using Upstash Vector to index and embed MDX documentation content at build time for semantic retrieval across the full documentation corpus.',
+      'Integrated a Gemini API powered AI chatbot on a dedicated /chat page for context-grounded natural-language Q&A over docs.',
+    ],
+    links: ['Live Demo', 'GitHub', 'npm'],
+  },
+  {
+    name: 'CROW - AI-Powered Retail Analytics Platform',
+    period: 'Sep 2025 - Present',
+    tech: 'TypeScript, Next.js, Hono, Cloudflare Workers, Workers AI, Drizzle ORM',
+    highlights: [
+      'Architecting a multi-tenant retail analytics platform aggregating customer data from web sessions, CCTV footage, and social media into a unified intelligence layer.',
+      'Built an agentic AI chat assistant using Cloudflare Workers AI (Llama 3.3-70B) with tool-calling for semantic product search, interaction queries, and pattern analysis.',
+      'Implemented 23+ microservices on Cloudflare (Workers, D1, R2, Queues, Vectorize) including product crawling with AI extraction, social monitoring, and real-time web tracking via Durable Objects.',
+      'Managed service-to-service routing and deployment pipelines through Wrangler and GitHub Actions.',
+    ],
+    links: ['SDGP', 'GitHub'],
+  },
+  {
+    name: 'Elements UI - AI-Optimized React Component Library',
+    period: '2025 - Present',
+    tech: 'React, TypeScript, Radix UI, Tailwind CSS, GitHub Actions, Vitest',
+    highlights: [
+      'Co-built a framework-agnostic library with 49+ accessible, production-ready components using Radix UI primitives and Tailwind CSS.',
+      'Authored custom Claude Code slash commands to automate component scaffolding, import resolution, and dependency management for AI-assisted workflows.',
+      'Implemented CI/CD with GitHub Actions for automated testing, linting, and npm release publishing.',
+      'Published as @bitbybit-b3/elements-react on npm for open-source use.',
+    ],
+    links: ['Live Docs', 'GitHub'],
+  },
+  {
+    name: 'Alviora - AI-Powered Elder-Care Robot',
+    period: 'Apr 2025 - Jun 2025',
+    tech: 'Flutter, Python, OpenCV, TensorFlow Lite, Raspberry Pi, WebSocket',
+    highlights: [
+      'Built a cross-platform Flutter app for real-time WebSocket robot control and a Python AI backend on Raspberry Pi.',
+      'Implemented TensorFlow Lite facial recognition and OpenCV video processing for on-device intelligence.',
+    ],
+    links: ['GitHub'],
+  },
+  {
+    name: 'Space Viking - 2D Platformer Game',
+    period: 'Sep 2024 - Oct 2024',
+    tech: 'Unity, C#, Unity 2D Physics, Animator, Game Development',
+    highlights: [
+      'Developed a 2D side-scrolling platformer with custom character controllers, rigidbody physics, and a state-machine-driven animation system using C# scripting in Unity.',
+    ],
+    links: ['GitHub'],
+  },
+];
+
+const skills = [
+  {
+    category: 'Languages',
+    items: 'TypeScript, JavaScript, Go, Java, Python, C#, Dart, SQL, HTML, CSS, LaTeX',
+  },
+  {
+    category: 'Frameworks',
+    items: 'React, Next.js, Astro, Preact, Flutter, Unity, Tailwind CSS, Framer Motion',
+  },
+  {
+    category: 'Backend',
+    items: 'Hono, Express, Node.js, FastAPI, REST APIs, OpenAPI, Drizzle ORM',
+  },
+  {
+    category: 'Cloud & Infra',
+    items: 'Cloudflare Workers, D1 (SQLite), R2, KV (Key-Value), Queues, Pages, Wrangler, GCP',
+  },
+  {
+    category: 'AI & Data',
+    items: 'LLM Integration (Gemini, Llama), RAG, Vector Embeddings, Vercel AI SDK, CrewAI',
+  },
+  {
+    category: 'Tools',
+    items: 'Git, GitHub Actions, Docker, Jira, Playwright, Vitest, ESLint, Prettier, OpenTelemetry',
+  },
+  {
+    category: 'Design',
+    items: 'Figma, Adobe Photoshop, Adobe Illustrator, Blender',
+  },
+];
 ---
 
 <BaseLayout title="About" description="Learn more about Sithumli Nanayakkara - Software Developer">
@@ -20,7 +121,7 @@ import Button from '@/components/Button.astro';
 
     <section class="pb-16 md:pb-24">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto">
+        <div class="max-w-5xl mx-auto">
           <SectionHeader title="Who I Am" class="ml-8" />
 
           <div class="prose prose-gray max-w-none text-gray-600 dark:text-gray-400">
@@ -41,7 +142,7 @@ import Button from '@/components/Button.astro';
 
     <section class="pb-16 md:pb-24">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto">
+        <div class="max-w-5xl mx-auto">
           <SectionHeader title="What I Work With" class="ml-8" />
 
           <div class="grid gap-6 md:grid-cols-2">
@@ -68,6 +169,56 @@ import Button from '@/components/Button.astro';
               description="Contributing to projects like DocuBase and more"
               icon="mdi:github"
             />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16 md:pb-24">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+          <SectionHeader title="Projects" class="ml-8" />
+
+          <div class="space-y-6">
+            {projects.map((project) => (
+              <article class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
+                <div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white">{project.name}</h3>
+                  <p class="text-sm font-medium text-cyan-600 dark:text-cyan-400 whitespace-nowrap">{project.period}</p>
+                </div>
+
+                <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+                  <span class="font-semibold">Tech:</span> {project.tech}
+                </p>
+
+                <ul class="mt-4 list-disc pl-5 space-y-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                  {project.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+
+                <p class="mt-4 text-sm text-gray-700 dark:text-gray-300">
+                  <span class="font-semibold">Links:</span> {project.links.join(' | ')}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16 md:pb-24">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+          <SectionHeader title="Technical Skills" class="ml-8" />
+
+          <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm space-y-4">
+            {skills.map((skill) => (
+              <div>
+                <h3 class="text-sm font-semibold tracking-wide uppercase text-cyan-700 dark:text-cyan-400">{skill.category}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{skill.items}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
