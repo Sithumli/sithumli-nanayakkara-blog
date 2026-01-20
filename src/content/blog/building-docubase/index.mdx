@@ -1,0 +1,92 @@
+---
+title: Building DocuBase - A Modern Documentation Template
+description: The story behind DocuBase, a framework-agnostic documentation template built with Astro
+pubDate: 2026-01-20
+author: Sithumli Nanayakkara
+tags: [project, astro, documentation, open-source]
+---
+
+import Callout from '@/components/Callout.astro';
+
+After spending countless hours setting up documentation sites for various projects, I decided to build something that would make the process less painful. That's how **DocuBase** was born.
+
+## The Problem
+
+Every time I started a new project that needed documentation, I found myself:
+
+1. Spending hours configuring a documentation framework
+2. Fighting with styling to make it look decent
+3. Wishing I had a blog section alongside the docs
+4. Wanting AI-powered search but not wanting to implement it from scratch
+
+Sound familiar? I figured there had to be a better way.
+
+## What is DocuBase?
+
+DocuBase is a modern, content-first documentation template built with [Astro](https://astro.build). It's designed to be framework-agnostic, meaning you can use it for any project regardless of your tech stack.
+
+### Key Features
+
+- **MDX Support**: Write in Markdown with embedded React-like components
+- **Three Content Types**: Docs, blog posts, and tutorials - all out of the box
+- **AI Chat Assistant**: RAG-powered chat that answers questions about your docs
+- **Dark Mode**: Because we're not animals
+- **Static Site Generation**: Fast, SEO-friendly, and deployable anywhere
+
+## The Tech Stack
+
+I chose technologies that prioritize developer experience and performance:
+
+```
+Astro       → Static site framework (fast builds, zero JS by default)
+MDX         → Markdown + Components
+TypeScript  → Type safety throughout
+Tailwind    → Utility-first styling
+Gemini AI   → Powers the chat assistant
+Upstash     → Vector search for RAG
+```
+
+## Built-in Components
+
+One thing I really wanted was a set of reusable components that work seamlessly in MDX:
+
+<Callout type="info">
+This is a Callout component! DocuBase includes several types: note, tip, warning, danger, and info.
+</Callout>
+
+Other components include:
+- **Tabs** - For organizing content into switchable views
+- **CodeGroup** - Show code examples in multiple languages
+- **Steps** - Perfect for tutorials and guides
+- **Collapsible** - Hide content until needed
+
+## Getting Started
+
+The quickest way to try DocuBase:
+
+```bash
+npx create-docubase my-docs
+cd my-docs
+npm run dev
+```
+
+That's it! You'll have a fully functional documentation site running at `localhost:4321`.
+
+## What's Next?
+
+I have a lot of ideas for improving DocuBase:
+
+- More built-in components
+- Better search functionality
+- i18n support
+- Plugin system
+
+If you're interested in contributing or just want to try it out, check out the [GitHub repo](https://github.com/Sithumli/DocuBase). Stars and feedback are always appreciated!
+
+<Callout type="tip">
+Fun fact: This very blog is built with DocuBase. Eating my own dog food, as they say.
+</Callout>
+
+---
+
+Building DocuBase has been a great learning experience, and I hope it saves someone else from the documentation setup grind. Happy documenting!
