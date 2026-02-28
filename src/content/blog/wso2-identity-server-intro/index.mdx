@@ -1,0 +1,115 @@
+---
+title: Getting Started with WSO2 Identity Server
+description: An introduction to WSO2 Identity Server and why it matters for modern applications
+pubDate: 2026-02-28
+author: Sithumli Nanayakkara
+tags: [wso2, identity, security, iam]
+---
+
+import Callout from '@/components/Callout.astro';
+
+Identity and Access Management (IAM) is one of those things that seems simple until you try to implement it properly. "Just add a login page," they said. "How hard can it be," they said. Spoiler: it's complicated.
+
+That's where **WSO2 Identity Server** comes in.
+
+## What is WSO2 Identity Server?
+
+WSO2 Identity Server (WSO2 IS) is an open-source Identity and Access Management solution. It handles all the complex stuff so you don't have to:
+
+- **Authentication**: Username/password, social logins, multi-factor authentication
+- **Authorization**: Who can access what
+- **Single Sign-On (SSO)**: One login for all your apps
+- **Identity Federation**: Connect with external identity providers
+- **User Management**: CRUD operations for users and groups
+
+## Why Should You Care?
+
+If you're building applications that have users (so... basically any application), you need to think about:
+
+1. **How users will log in** - Passwords? Social login? Passwordless?
+2. **How to keep credentials secure** - Hashing, salting, encryption
+3. **Session management** - Tokens, refresh tokens, logout
+4. **Compliance** - GDPR, CCPA, and other alphabet soup
+
+Building all this from scratch is a recipe for security vulnerabilities and sleepless nights. WSO2 IS handles these concerns out of the box.
+
+## Key Features I Love
+
+### Multi-Factor Authentication (MFA)
+
+```
+Something you know (password)
+  + Something you have (phone)
+  + Something you are (fingerprint)
+  = Much harder to hack
+```
+
+WSO2 IS supports various MFA options including TOTP, SMS OTP, Email OTP, and even FIDO2 for passwordless auth.
+
+### Adaptive Authentication
+
+This is where it gets cool. You can write authentication scripts that adapt based on context:
+
+```javascript
+// Example: Require MFA for logins from new devices
+var onLoginRequest = function(context) {
+    executeStep(1, {
+        onSuccess: function(context) {
+            if (isNewDevice(context)) {
+                executeStep(2); // Trigger MFA
+            }
+        }
+    });
+};
+```
+
+### Social Login Integration
+
+Connect your app to Google, Facebook, GitHub, Microsoft, and more with minimal configuration. Your users get convenience, you get fewer passwords to manage.
+
+<Callout type="tip">
+Pro tip: Social login can significantly improve conversion rates. Nobody wants to create yet another account.
+</Callout>
+
+## The Console Experience
+
+WSO2 IS comes with a modern admin console built with React. It's actually quite pleasant to use (yes, I may be biased since I work on it). You can:
+
+- Create and manage applications
+- Configure authentication flows
+- Manage users and groups
+- Set up identity providers
+- Monitor login analytics
+
+## Getting Started
+
+The easiest way to try WSO2 IS is with Docker:
+
+```bash
+docker run -it -p 9443:9443 wso2/wso2is:latest
+```
+
+Then navigate to `https://localhost:9443/console` and log in with `admin/admin`.
+
+<Callout type="warning">
+Remember to change the default credentials in production!
+</Callout>
+
+## When to Use WSO2 IS
+
+WSO2 Identity Server is a great fit when:
+
+- You have multiple applications that need shared authentication
+- You need enterprise-grade security features
+- Compliance requirements demand robust audit trails
+- You want to avoid building auth infrastructure from scratch
+
+## Resources
+
+- [Official Documentation](https://is.docs.wso2.com/)
+- [GitHub Repository](https://github.com/wso2/product-is)
+- [WSO2 Identity Apps](https://github.com/wso2/identity-apps) - The console and portal UIs
+
+---
+
+In my next post, I'll dive deeper into a specific feature: self-registration. Stay tuned!
