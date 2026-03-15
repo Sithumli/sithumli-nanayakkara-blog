@@ -1,0 +1,171 @@
+---
+title: Self-Registration in WSO2 Identity Server - Letting Users Sign Themselves Up
+description: A deep dive into WSO2 Identity Server's self-registration feature and how to customize it
+pubDate: 2026-03-15
+author: Sithumli Nanayakkara
+tags: [wso2, identity, self-registration, user-management]
+---
+
+import Callout from '@/components/Callout.astro';
+
+Not every user should be manually created by an admin. Sometimes you want people to sign up on their own. That's where **self-registration** comes in, and WSO2 Identity Server has you covered.
+
+## What is Self-Registration?
+
+Self-registration allows users to create their own accounts without admin intervention. It's what powers the "Sign Up" button on pretty much every SaaS product you've ever used.
+
+But it's not just a simple form. A proper self-registration flow needs:
+
+- User input validation
+- Email verification
+- Captcha protection
+- Customizable registration fields
+- Account confirmation workflows
+
+WSO2 IS provides all of this out of the box.
+
+## Enabling Self-Registration
+
+In the WSO2 IS Console, navigate to:
+
+```
+Login & Registration → User Onboarding → Self Registration
+```
+
+Toggle it on and configure:
+
+- **Account verification**: Require email confirmation
+- **Account lock on creation**: Keep accounts inactive until verified
+- **Notification settings**: Email templates for verification
+
+<Callout type="info">
+Self-registration is disabled by default for security reasons. Enable it only when you need public sign-ups.
+</Callout>
+
+## The Registration Flow
+
+Here's what happens when a user signs up:
+
+```
+1. User fills out registration form
+   ↓
+2. Client-side validation (formats, required fields)
+   ↓
+3. Server-side validation (unique username, password policy)
+   ↓
+4. User record created (locked if verification required)
+   ↓
+5. Verification email sent
+   ↓
+6. User clicks confirmation link
+   ↓
+7. Account activated!
+```
+
+## Client-Side Validation
+
+One thing I've been working on recently is improving the client-side validation for self-registration forms. Good validation UX means:
+
+- Immediate feedback (don't wait for form submission)
+- Clear error messages (not "Invalid input")
+- Proper format validation (emails, phone numbers)
+
+For example, mobile number validation should follow the E.164 international format:
+
+```javascript
+// Good: Validates international phone format
+const E164_REGEX = /^\+[1-9]\d{9,14}$/;
+
+// Bad: Only checks for digits
+const BAD_REGEX = /^\d+$/;
+```
+
+<Callout type="warning">
+Always validate on the server too! Client-side validation is for UX, server-side validation is for security.
+</Callout>
+
+## Customizing Registration Fields
+
+WSO2 IS lets you customize which fields appear on the registration form:
+
+1. Go to **User Attributes & Stores → Attributes**
+2. Edit the attribute you want to include
+3. Check "Display this attribute on user's profile"
+
+You can also set attributes as required or optional, and define validation patterns.
+
+### Common Registration Fields
+
+| Field | Validation | Notes |
+|-------|------------|-------|
+| Email | RFC 5322 format | Often used as username |
+| Username | Alphanumeric | If separate from email |
+| Password | Policy-based | Min length, complexity |
+| First/Last Name | Required | Basic profile info |
+| Mobile | E.164 format | For MFA via SMS |
+
+## Handling Validation Errors
+
+When validation fails, you want users to know exactly what went wrong. The registration portal shows inline errors for each field:
+
+```tsx
+// Example error display pattern
+{validationError && (
+  <Message negative>
+    {validationError.message}
+  </Message>
+)}
+```
+
+Don't just say "Invalid input." Tell them:
+- "Email must be in format user@domain.com"
+- "Password must be at least 8 characters"
+- "Mobile number must include country code (e.g., +94771234567)"
+
+## Email Templates
+
+WSO2 IS uses customizable email templates for:
+
+- Account confirmation
+- Password reset
+- Account recovery
+
+You can edit these in **Email & SMS → Email Templates**. The templates support placeholders:
+
+```html
+Hi {{user.firstName}},
+
+Please click the link below to verify your account:
+{{confirmation.url}}
+
+This link expires in {{expiry-time}} minutes.
+```
+
+## Security Considerations
+
+Self-registration opens your system to the public, so security is crucial:
+
+1. **Enable CAPTCHA**: Prevent bot registrations
+2. **Rate limiting**: Stop brute force attempts
+3. **Email verification**: Ensure valid email addresses
+4. **Password policies**: Enforce strong passwords
+5. **Input sanitization**: Prevent injection attacks
+
+<Callout type="danger">
+Never trust user input. Always sanitize and validate on the server side, even if you have client-side validation.
+</Callout>
+
+## What I've Learned
+
+Working on the self-registration feature in WSO2 Identity Apps has taught me that:
+
+1. Validation is harder than it looks
+2. International formats (phone numbers, names) are complex
+3. Good error messages make a huge difference
+4. Security and UX often need to be balanced
+
+If you're implementing self-registration in your app, don't reinvent the wheel. WSO2 IS handles the hard parts so you can focus on what makes your app unique.
+
+---
+
+Have questions about self-registration or WSO2 IS in general? Feel free to reach out on [GitHub](https://github.com/Sithumli)!
