@@ -8,14 +8,14 @@ import FlipCard from '@/components/FlipCard.astro';
 import Button from '@/components/Button.astro';
 ---
 
-<BaseLayout title="About" description="Learn more about Sithumli Nanayakkara - Software Engineer">
+<BaseLayout title="About" description="Learn more about Sithumli Nanayakkara - Software Developer">
   <Header currentPath="/about" />
 
   <main class="flex-1">
     <Hero
       title="About"
       highlightedText="Me"
-      description="Software engineer passionate about web development, identity management, and open source."
+      description="An energetic and friendly programmer with a passion for creating engaging and innovative software solutions."
     />
 
     <section class="pb-16 md:pb-24">
@@ -25,14 +25,14 @@ import Button from '@/components/Button.astro';
 
           <div class="prose prose-gray max-w-none text-gray-600 dark:text-gray-400">
             <p class="text-lg leading-relaxed mb-6">
-              Hey! I'm <strong>Sithumli Nanayakkara</strong>, a software engineer based in Sri Lanka.
-              I work on web applications and identity management solutions, with a particular focus on
-              making complex systems more accessible and user-friendly.
+              Hey! I'm <strong>Sithumli Nanayakkara</strong>, a software developer who thrives in
+              dynamic environments and loves collaborating with teams to build cool things.
             </p>
 
             <p class="text-lg leading-relaxed mb-6">
-              When I'm not coding, I enjoy exploring new technologies, contributing to open source
-              projects, and sharing what I learn through this blog.
+              I work across the full stack - from crafting smooth frontend experiences with React
+              and Next.js, to building backends, mobile apps with Flutter, and even dabbling in
+              game development with Unity.
             </p>
           </div>
         </div>
@@ -47,26 +47,26 @@ import Button from '@/components/Button.astro';
           <div class="grid gap-6 md:grid-cols-2">
             <FlipCard
               title="Frontend"
-              description="React, TypeScript, and the modern JavaScript ecosystem."
+              description="React, Next.js, TypeScript, Tailwind CSS"
               icon="mdi:react"
             />
 
             <FlipCard
-              title="Identity & Access"
-              description="WSO2 Identity Server, OAuth 2.0, OpenID Connect, and authentication flows."
-              icon="mdi:shield-key"
+              title="Backend"
+              description="Node.js, Express, MySQL, Docker"
+              icon="mdi:server"
+            />
+
+            <FlipCard
+              title="Mobile & Games"
+              description="Flutter, Dart, Unity, C#, Blender"
+              icon="mdi:gamepad-variant"
             />
 
             <FlipCard
               title="Open Source"
-              description="Contributing to projects like DocuBase and WSO2 Identity Apps."
+              description="Contributing to projects like DocuBase and more"
               icon="mdi:github"
-            />
-
-            <FlipCard
-              title="Documentation"
-              description="Building tools and templates that make technical writing easier."
-              icon="mdi:file-document-edit"
             />
           </div>
         </div>
@@ -82,9 +82,17 @@ import Button from '@/components/Button.astro';
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
               Want to chat about code, collaborate on something cool, or just say hi?
             </p>
-            <Button href="https://github.com/Sithumli" variant="glass" icon="mdi:github">
-              Find me on GitHub
-            </Button>
+            <div class="flex flex-wrap justify-center gap-4">
+              <Button href="https://github.com/Sithumli" variant="glass" icon="mdi:github">
+                GitHub
+              </Button>
+              <Button href="https://linkedin.com/in/sithumli-nanayakkara" variant="glass" icon="mdi:linkedin">
+                LinkedIn
+              </Button>
+              <Button href="https://sithumlinanayakkara.itch.io" variant="glass" icon="mdi:gamepad">
+                Games
+              </Button>
+            </div>
           </div>
         </div>
       </div>

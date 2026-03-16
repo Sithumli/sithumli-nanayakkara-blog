@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'Sithumli Nanayakkara - Blog';
-export const SITE_DESCRIPTION = 'Thoughts on web development, identity management, and building cool stuff';
+export const SITE_DESCRIPTION = 'Thoughts on web development, game dev, and building cool stuff';
 export const GITHUB_URL = 'https://github.com/Sithumli';
 
 export const ASSETS_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Sithumli/DocuBase@main/assets';
@@ -138,8 +138,8 @@ export const CHAT_DEFAULTS = {
     placeholder: 'Ask anything',
     suggestions: [
       'What is DocuBase?',
-      'Tell me about WSO2 Identity Server',
-      'How does self-registration work?',
+      'What technologies does Sithumli use?',
+      'Tell me about the projects',
     ],
   },
 } as const;
