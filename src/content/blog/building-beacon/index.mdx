@@ -7,6 +7,7 @@ tags: [project, go, grpc, microservices, agents, open-source]
 ---
 
 import Callout from '@/components/Callout.astro';
+import Table from '@/components/Table.astro';
 
 A few weeks ago, a friend of mine suggested I look into building an agent discovery platform. "You know how microservices have service registries? AI agents need something similar," he said. The idea stuck with me. The more I thought about it, the more interesting it seemed - a system where agents could find each other, advertise their capabilities, and route tasks dynamically. I decided to take it on as a side project, and **Beacon** was born.
 
@@ -19,7 +20,7 @@ The core challenge my friend pointed out was simple: in a world where AI agents 
 3. How do I monitor what's happening across the system?
 4. How do I handle agents coming online and going offline?
 
-My friend had dealt with this using hardcoded endpoints and manual configuration - a nightmare to maintain. Existing solutions were either too heavy (a full Kubernetes service mesh for a handful of agents?) or too brittle. There had to be a middle ground.
+Existing solutions were either too heavy (a full Kubernetes service mesh for a handful of agents?) or too brittle (hardcoded endpoints that break when things change). There had to be a middle ground.
 
 ## What is Beacon?
 
@@ -41,18 +42,14 @@ The platform revolves around three main concepts:
 
 I designed Beacon to be simple but flexible:
 
-```
-┌─────────────────────────────────────────────┐
-│              Beacon Server                   │
-├─────────────────────────────────────────────┤
-│  Registry Service  │  Message Broker        │
-│  - Register agents │  - Route tasks         │
-│  - Health checks   │  - Track status        │
-│  - Discovery       │  - Event streaming     │
-├─────────────────────────────────────────────┤
-│              Store (SQLite)                  │
-└─────────────────────────────────────────────┘
-```
+<Table
+  headers={["Component", "Responsibilities"]}
+  rows={[
+    ["Registry Service", "Register agents, Health checks, Discovery"],
+    ["Message Broker", "Route tasks, Track status, Event streaming"],
+    ["Store (SQLite)", "Persistent storage for agents and tasks"]
+  ]}
+/>
 
 The server exposes both **HTTP** and **gRPC** APIs, so you can choose what fits your stack. The HTTP API is great for quick integrations and web dashboards, while gRPC shines for high-performance agent-to-agent communication with streaming support.
 
