@@ -8,18 +8,18 @@ tags: [project, go, grpc, microservices, agents, open-source]
 
 import Callout from '@/components/Callout.astro';
 
-In the age of AI agents and microservices, one problem keeps coming up: **how do services find each other, and how do they communicate?** That's the question that led me to build **Beacon**.
+A few weeks ago, a friend of mine suggested I look into building an agent discovery platform. "You know how microservices have service registries? AI agents need something similar," he said. The idea stuck with me. The more I thought about it, the more interesting it seemed - a system where agents could find each other, advertise their capabilities, and route tasks dynamically. I decided to take it on as a side project, and **Beacon** was born.
 
 ## The Problem
 
-I was working on a project where multiple AI agents needed to collaborate. Each agent had different capabilities - one could generate code, another could analyze text, a third could search the web. The challenge was:
+The core challenge my friend pointed out was simple: in a world where AI agents are becoming more specialized, how do they collaborate? Imagine you have multiple agents - one that generates code, another that analyzes text, a third that searches the web. The questions start piling up:
 
 1. How do agents discover each other's capabilities?
 2. How do I route tasks to the right agent dynamically?
 3. How do I monitor what's happening across the system?
 4. How do I handle agents coming online and going offline?
 
-Existing solutions were either too complex (Kubernetes service mesh for a small project?) or too simple (hardcoded endpoints that break when things change).
+My friend had dealt with this using hardcoded endpoints and manual configuration - a nightmare to maintain. Existing solutions were either too heavy (a full Kubernetes service mesh for a handful of agents?) or too brittle. There had to be a middle ground.
 
 ## What is Beacon?
 
