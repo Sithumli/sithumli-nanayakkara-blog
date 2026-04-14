@@ -1,0 +1,227 @@
+---
+title: Building Beacon - An Agent Discovery & Task Routing Platform
+description: How I built a complete Agent-to-Agent (A2A) discovery platform in Go with HTTP and gRPC support
+pubDate: 2026-04-15
+author: Sithumli Nanayakkara
+tags: [project, go, grpc, microservices, agents, open-source]
+---
+
+import Callout from '@/components/Callout.astro';
+
+In the age of AI agents and microservices, one problem keeps coming up: **how do services find each other, and how do they communicate?** That's the question that led me to build **Beacon**.
+
+## The Problem
+
+I was working on a project where multiple AI agents needed to collaborate. Each agent had different capabilities - one could generate code, another could analyze text, a third could search the web. The challenge was:
+
+1. How do agents discover each other's capabilities?
+2. How do I route tasks to the right agent dynamically?
+3. How do I monitor what's happening across the system?
+4. How do I handle agents coming online and going offline?
+
+Existing solutions were either too complex (Kubernetes service mesh for a small project?) or too simple (hardcoded endpoints that break when things change).
+
+## What is Beacon?
+
+Beacon is an **Agent-to-Agent (A2A) Discovery Platform** built in Go. Think of it as a lightweight service registry combined with a message broker, specifically designed for agent-based systems.
+
+<Callout type="info">
+The name "Beacon" comes from the idea of a lighthouse - a signal that helps agents find their way to each other in a sea of distributed systems.
+</Callout>
+
+### Core Concepts
+
+The platform revolves around three main concepts:
+
+- **Agents**: Services that register their capabilities and can execute tasks
+- **Capabilities**: Named functions an agent can perform (e.g., "code-generation", "text-analysis")
+- **Tasks**: Work items routed between agents based on capabilities
+
+## Architecture
+
+I designed Beacon to be simple but flexible:
+
+```
+┌─────────────────────────────────────────────┐
+│              Beacon Server                   │
+├─────────────────────────────────────────────┤
+│  Registry Service  │  Message Broker        │
+│  - Register agents │  - Route tasks         │
+│  - Health checks   │  - Track status        │
+│  - Discovery       │  - Event streaming     │
+├─────────────────────────────────────────────┤
+│              Store (SQLite)                  │
+└─────────────────────────────────────────────┘
+```
+
+The server exposes both **HTTP** and **gRPC** APIs, so you can choose what fits your stack. The HTTP API is great for quick integrations and web dashboards, while gRPC shines for high-performance agent-to-agent communication with streaming support.
+
+## The Tech Stack
+
+```
+Go 1.25      → Fast, simple, great for networking
+gRPC         → Efficient binary protocol with streaming
+HTTP/REST    → Universal compatibility
+SQLite       → Zero-config persistent storage
+Zerolog      → Structured logging
+```
+
+<Callout type="tip">
+I chose SQLite over PostgreSQL for simplicity. For most agent systems, you don't need the complexity of a separate database server. SQLite handles thousands of agents just fine, and your data survives restarts.
+</Callout>
+
+## Key Features
+
+### 1. Agent Registry
+
+Agents register themselves with their capabilities and endpoint:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/agents \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "CodeAgent",
+    "version": "1.0.0",
+    "capabilities": [
+      {"name": "code-generation", "description": "Generate code from prompts"}
+    ],
+    "endpoint": {"host": "localhost", "port": 50052, "protocol": "http"}
+  }'
+```
+
+### 2. Capability-Based Discovery
+
+Need an agent that can analyze text? Just ask:
+
+```bash
+curl http://localhost:8080/api/v1/discover?capability=text-analysis
+```
+
+The registry returns all healthy agents with that capability, letting you choose or load-balance between them.
+
+### 3. Task Routing
+
+The killer feature is automatic task routing. Send a task with a capability name, and Beacon finds an available agent:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/route \
+  -d '{"capability": "code-generation", "payload": {"prompt": "Write a hello world in Go"}}'
+```
+
+No need to know which agent will handle it - Beacon figures it out.
+
+### 4. Health Monitoring
+
+Agents send heartbeats, and Beacon tracks their health. Unhealthy agents are automatically excluded from discovery and routing. No more routing tasks to dead services.
+
+### 5. Real-time Streaming (gRPC)
+
+For agents that need to receive tasks in real-time, gRPC streaming is available:
+
+```go
+stream, _ := client.Subscribe(ctx, &pb.SubscribeRequest{AgentId: "my-agent"})
+for {
+    event, _ := stream.Recv()
+    // Handle incoming task
+}
+```
+
+## Building Agents with the SDK
+
+I built a Go SDK to make agent development painless:
+
+```go
+package main
+
+import (
+    "context"
+    "encoding/json"
+    "github.com/Sithumli/Beacon/pkg/sdk"
+)
+
+func main() {
+    agent := sdk.NewAgent("GreeterAgent").
+        WithVersion("1.0.0").
+        WithDescription("A friendly greeting agent").
+        WithEndpoint("localhost", 50052).
+        WithCapability("greet", "Greets users by name", handleGreet).
+        Build()
+
+    agent.Register("localhost:8080")
+    agent.Start(context.Background())
+}
+
+func handleGreet(ctx context.Context, payload json.RawMessage) (json.RawMessage, error) {
+    var req struct {
+        Name string `json:"name"`
+    }
+    json.Unmarshal(payload, &req)
+
+    return json.Marshal(map[string]string{
+        "message": "Hello, " + req.Name + "!",
+    })
+}
+```
+
+That's it. The SDK handles registration, heartbeats, task polling, and graceful shutdown.
+
+## Web Dashboard
+
+Because staring at JSON gets old, Beacon includes a web dashboard for monitoring:
+
+- View all registered agents and their status
+- Track tasks through their lifecycle (pending → running → completed)
+- See real-time statistics
+
+The dashboard is embedded in the server binary - no separate frontend to deploy.
+
+## Lessons Learned
+
+Building Beacon taught me a few things:
+
+### 1. Start with HTTP, Add gRPC Later
+
+I initially built only gRPC, thinking it was the "right" choice for service communication. But during development, I constantly needed `curl` to test things. Adding HTTP alongside gRPC was the right call - use HTTP for debugging and simple integrations, gRPC for production agent communication.
+
+### 2. SQLite is Underrated
+
+For a single-node service registry, SQLite is perfect. No database server to manage, data persists between restarts, and it handles concurrent access well. I added an in-memory option for testing, but SQLite is the default.
+
+### 3. Heartbeats Need Grace Periods
+
+My first implementation marked agents as unhealthy the moment a heartbeat was late. This caused flapping - agents going healthy/unhealthy/healthy repeatedly. Adding a configurable TTL with grace period solved this.
+
+<Callout type="warning">
+If you're building something similar, don't mark services unhealthy immediately. Network blips happen. Give them 2-3 missed heartbeats before considering them dead.
+</Callout>
+
+## What's Next?
+
+Beacon is functional, but there's more I want to add:
+
+- **Agent Groups**: Organize agents into logical groups for team-based routing
+- **Priority Queues**: Handle urgent tasks before others
+- **Metrics Export**: Prometheus metrics for observability
+- **Clustering**: Multi-node deployment for high availability
+- **More SDKs**: Python and TypeScript clients
+
+## Try It Out
+
+Beacon is open source. To get started:
+
+```bash
+git clone https://github.com/Sithumli/Beacon.git
+cd Beacon
+make build
+./bin/a2a-server
+```
+
+Then open `http://localhost:8080` to see the dashboard.
+
+<Callout type="info">
+The repository includes example agents (echo-agent, code-agent) to help you get started. Run `make run-echo` in a separate terminal to see an agent register and start accepting tasks.
+</Callout>
+
+---
+
+Building Beacon has been a fun dive into distributed systems patterns. Whether you're building an AI agent swarm, a microservices architecture, or just want a simple service registry, I hope Beacon can help. Check out the [GitHub repo](https://github.com/Sithumli/Beacon) and let me know what you think!
